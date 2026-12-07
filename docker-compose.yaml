@@ -1,0 +1,16 @@
+services:
+  app:
+    # DOCKERHUB_USERNAME comes from the shell or from a .env file next to this file
+    image: ${DOCKERHUB_USERNAME}/express-app:latest
+    ports:
+      - 8080:8080
+    container_name: express-app
+
+  watchtower:
+    image: nickfedor/watchtower
+    environment:
+      # check Docker Hub for a new image every 60 seconds
+      - WATCHTOWER_POLL_INTERVAL=60
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    container_name: watchtower
